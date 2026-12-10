@@ -30,6 +30,16 @@ tr:last-child td{border-bottom:0}
 .loading{color:var(--muted);padding:20px 4px}
 .err{background:#fdeceb;border:1px solid #e8b4b0;color:#8d2b26;border-radius:12px;padding:16px}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 18px 26px;line-height:1.9}
+@media(max-width:640px){
+  table{min-width:0;margin-top:6px}
+  thead{display:none}
+  tbody tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fcfdfc}
+  tbody td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 0;font-size:14px}
+  tbody td::before{content:attr(data-label);color:var(--muted);font-size:12.5px;white-space:nowrap}
+  tbody td[data-label="الجهة"]{font-weight:700;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:2px}
+  tbody td[data-label="الجهة"]::before{content:none}
+  .tablewrap{overflow:visible}
+}
 @media(max-width:520px){
   main{padding:12px}
   table{font-size:13px}
@@ -71,10 +81,10 @@ function table(rows,label){
     +'<th>الجهة</th><th>الفترة</th><th>الخط</th><th>عدد الأفراد</th><th>رقم التواصل</th><th>الحالة</th>'
     +'</tr></thead><tbody>'
     +rows.map(function(r){
-      return '<tr><td>'+esc(r.company)+'</td><td class="num">'+esc(String(r.session).replace('-',' – '))+'</td>'
-        +'<td class="num">'+esc(r.line)+'</td><td class="num">'+esc(r.headcount||'—')+'</td>'
-        +'<td><span class="phone">'+esc(r.phone||'—')+'</span></td>'
-        +'<td><span class="status '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span></td></tr>';
+      return '<tr><td data-label="الجهة">'+esc(r.company)+'</td><td data-label="الفترة" class="num">'+esc(String(r.session).replace('-',' – '))+'</td>'
+        +'<td data-label="الخط" class="num">'+esc(r.line)+'</td><td data-label="عدد الأفراد" class="num">'+esc(r.headcount||'—')+'</td>'
+        +'<td data-label="رقم التواصل"><span class="phone">'+esc(r.phone||'—')+'</span></td>'
+        +'<td data-label="الحالة"><span class="status '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span></td></tr>';
     }).join('')
     +'</tbody></table></div></section>';
 }
