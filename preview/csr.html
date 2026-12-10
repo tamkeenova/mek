@@ -34,8 +34,8 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 18px 26px
   table{min-width:0;margin-top:6px}
   thead{display:none}
   tbody tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fcfdfc}
-  tbody td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:5px 0;font-size:14px}
-  tbody td::before{content:attr(data-label);color:var(--muted);font-size:12.5px;white-space:nowrap}
+  tbody td{display:block;border:0;padding:5px 0;font-size:14px;text-align:right}
+  tbody td::before{content:attr(data-label) ": ";color:var(--muted);font-size:12.5px}
   tbody td[data-label="الجهة"]{font-weight:700;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:2px}
   tbody td[data-label="الجهة"]::before{content:none}
   .tablewrap{overflow:visible}
