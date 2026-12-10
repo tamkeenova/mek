@@ -2,9 +2,10 @@
 <style>
 :root{--green:#006b50;--dark:#073f35;--ink:#173a32;--muted:#6d7d77;--line:#e1e8e2;--cream:#f7f6ef;--gold:#c7a66b}
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:#f2f6f4;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:15px}
 header{background:var(--dark);color:#fff;padding:16px 18px}
-header .brand{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:auto}
+header .brand{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:auto;flex-wrap:wrap}
 header b{font-size:17px}
 header small{display:block;opacity:.8;font-size:12px;margin-top:3px}
 .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:12px;white-space:nowrap}
@@ -15,6 +16,8 @@ section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 section h2{font-size:17px;margin:0 0 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 section h2 span{font-size:12px;color:var(--muted);font-weight:normal}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.tablewrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:560px}
 th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:#f6f9f7;color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
 tr:last-child td{border-bottom:0}
@@ -31,6 +34,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 18px 26px
   main{padding:12px}
   table{font-size:13px}
   th,td{padding:8px 6px}
+  table{min-width:520px}
   .hide-sm{display:none}
 }
 </style></head><body>
@@ -63,7 +67,7 @@ function rpc(fn,args){
 }
 function table(rows,label){
   if(!rows.length) return '<section><h2>'+esc(label)+'</h2><div class="empty">لا توجد مشاركات مسجلة.</div></section>';
-  return '<section><h2>'+esc(label)+' <span>'+rows.length+' مشاركة</span></h2><table><thead><tr>'
+  return '<section><h2>'+esc(label)+' <span>'+rows.length+' مشاركة</span></h2><div class="tablewrap"><table><thead><tr>'
     +'<th>الجهة</th><th>الفترة</th><th>الخط</th><th>عدد الأفراد</th><th>رقم التواصل</th><th>الحالة</th>'
     +'</tr></thead><tbody>'
     +rows.map(function(r){
@@ -72,7 +76,7 @@ function table(rows,label){
         +'<td><span class="phone">'+esc(r.phone||'—')+'</span></td>'
         +'<td><span class="status '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span></td></tr>';
     }).join('')
-    +'</tbody></table></section>';
+    +'</tbody></table></div></section>';
 }
 function render(d){
   var today=d.rows.filter(function(r){return r.day==='today'});
