@@ -98,7 +98,7 @@ a.tel{color:var(--green);font-weight:700}
         + '<div><span>الفترة</span><b class="slot">' + esc(String(b.session).replace('-', ' – ')) + '</b></div>'
         + '<div><span>خط التعبئة</span><b>خط ' + esc(b.line) + '</b></div>'
         + '<div><span>عدد الأفراد</span><b>' + esc(b.headcount || 'غير مسجل') + '</b></div>'
-        + '<div><span>رقم الطلب</span><b style="font-size:11px;direction:ltr;display:block">' + esc(b.id) + '</b></div>'
+        + '<div><span>رقم الطلب</span><b style="font-size:16px;direction:ltr;display:block;letter-spacing:.5px">' + esc(b.ref || b.id) + '</b></div>'
         + '</div>'
         + '<div class="chip ' + esc(b.status) + '">' + (icons[b.status] || '') + ' ' + (statuses[b.status] || b.status) + '</div>'
         + '</article>';
