@@ -1,71 +1,72 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>مصر الخير | متابعة المشاركات</title>
 <style>
-:root{--green:#006b50;--dark:#073f35;--ink:#173a32;--muted:#6d7d77;--line:#e1e8e2;--cream:#f7f6ef;--gold:#c7a66b}
+:root{--green:#006b50;--dark:#073f35;--ink:#173a32;--muted:#6d7d77;--line:#e1e8e2}
 *{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;background:#f2f6f4;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:15px}
-header{background:var(--dark);color:#fff;padding:16px 18px}
-header .brand{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:900px;margin:auto;flex-wrap:wrap}
-header b{font-size:17px}
-header small{display:block;opacity:.8;font-size:12px;margin-top:3px}
-.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:12px;white-space:nowrap}
-main{max-width:900px;margin:auto;padding:18px}
-h1{font-size:22px;margin:6px 0 4px}
-.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 16px}
-section h2{font-size:17px;margin:0 0 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-section h2 span{font-size:12px;color:var(--muted);font-weight:normal}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
-.tablewrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{min-width:560px}
-th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f6f9f7;color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.num{font-variant-numeric:tabular-nums}
-.phone{direction:ltr;display:inline-block;font-weight:bold;letter-spacing:.3px}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.act{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfdcd4;border-radius:20px;padding:5px 10px;font-size:12.5px;color:#0d5b46;background:#f7faf8;text-decoration:none;min-height:32px}
-.act.wa{background:#eefaf3;border-color:#bfe3ce}
-.act:active{background:#e2eee7}
-.status{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;white-space:nowrap}
-.status.pending{background:#fdf1d6;color:#8a5b00;border:1px dashed #d9a93c}
-.status.confirmed{background:#e6f2ec;color:#0b5b43;border:1px solid #a9cbb9}
-.empty{color:var(--muted);padding:14px 4px;font-size:14px}
-.loading{color:var(--muted);padding:20px 4px}
-.err{background:#fdeceb;border:1px solid #e8b4b0;color:#8d2b26;border-radius:12px;padding:16px}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:8px 18px 26px;line-height:1.9}
-@media(max-width:640px){
-  table{min-width:0;margin-top:6px}
-  thead{display:none}
-  tbody tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fcfdfc}
-  tbody td{display:block;border:0;padding:5px 0;font-size:14px;text-align:right}
-  tbody td::before{content:attr(data-label) ": ";color:var(--muted);font-size:12.5px}
-  tbody td[data-label="الجهة"]{font-weight:700;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:2px}
-  tbody td[data-label="الجهة"]::before{content:none}
-  .tablewrap{overflow:visible}
-}
-@media(max-width:520px){
-  main{padding:12px}
-  table{font-size:13px}
-  th,td{padding:8px 6px}
-  table{min-width:520px}
-  .hide-sm{display:none}
-}
+body{margin:0;background:#f2f6f4;color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:14px}
+header{background:var(--dark);color:#fff;padding:10px 14px}
+header .brand{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header b{font-size:15px}
+header small{display:block;opacity:.8;font-size:11px;margin-top:2px}
+.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 10px;font-size:11px;white-space:nowrap}
+main{padding:10px 10px 4px}
+h1{font-size:17px;margin:2px 0 6px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:4px;vertical-align:-1px}
+.legend .free{background:#e8f5ee;border:1px solid #b9dcc7}
+.legend .pending{background:#fdf1d6;border:1px dashed #d9a93c}
+.legend .confirmed{background:#ad3934}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:9px}
+section h2{font-size:13.5px;margin:0 0 7px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+section h2 span{font-size:11px;color:var(--muted);font-weight:normal}
+table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+th{font-size:10.5px;color:var(--muted);font-weight:600;padding:0 0 2px;text-align:center}
+th.slot-col{width:58px;text-align:right;padding-right:4px}
+td.slot-col{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;padding-left:2px;line-height:1.3}
+td.cell{padding:0;vertical-align:middle}
+.cellbtn{width:100%;min-height:44px;border-radius:8px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:3px 2px;font:inherit;cursor:pointer;line-height:1.25}
+.cellbtn .nm{font-size:10.5px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cellbtn .hc{font-size:10px;opacity:.9}
+.cellbtn.free{background:#e8f5ee;border-color:#b9dcc7;color:#0b5b43;font-size:10.5px}
+.cellbtn.pending{background:#fdf1d6;border:1px dashed #d9a93c;color:#8a5b00}
+.cellbtn.confirmed{background:#ad3934;border-color:#96302c;color:#fff}
+.empty{padding:14px;text-align:center;color:var(--muted);font-size:12.5px}
+.err{background:#fdeceb;border:1px solid #e8b4b0;color:#8d2b26;border-radius:10px;padding:12px;font-size:13px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:4px 12px 14px;line-height:1.8}
+/* details sheet */
+#overlay{position:fixed;inset:0;background:rgba(7,63,53,.45);display:none;z-index:40}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:14px 16px 18px;z-index:50;display:none;box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+#sheet h3{margin:0 0 2px;font-size:17px}
+#sheet .st{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11.5px;margin-bottom:8px}
+#sheet .st.pending{background:#fdf1d6;color:#8a5b00;border:1px dashed #d9a93c}
+#sheet .st.confirmed{background:#e6f2ec;color:#0b5b43;border:1px solid #a9cbb9}
+#sheet .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+#sheet .row b{font-weight:700}
+#sheet .acts{display:flex;gap:8px;margin-top:12px}
+#sheet .act{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #cfdcd4;border-radius:10px;padding:11px;font-size:14px;color:#0d5b46;background:#f7faf8;text-decoration:none;font-weight:700}
+#sheet .act.wa{background:#eefaf3;border-color:#bfe3ce}
+#sheet .close{margin-top:10px;width:100%;border:0;background:#eef2ef;color:#41564c;border-radius:10px;padding:10px;font:inherit;font-size:13.5px}
 </style></head><body>
 <header><div class="brand"><div><b>مؤسسة مصر الخير</b><small>متابعة مشاركات الشركات</small></div><span class="badge">قراءة فقط</span></div></header>
 <main>
-  <h1>جدول المشاركات</h1>
-  <p class="sub">عرض للاطلاع فقط: اليوم وبكرة. لا يمكن التعديل أو تأكيد الحجوزات من هذه الصفحة.</p>
-  <div id="out"><div class="loading">جارٍ التحميل…</div></div>
+  <h1>جدول التشغيل</h1>
+  <div class="legend">
+    <span><i class="free"></i>متاح</span>
+    <span><i class="pending"></i>قيد المراجعة</span>
+    <span><i class="confirmed"></i>مؤكد</span>
+  </div>
+  <div id="out"><div class="empty">جارٍ التحميل…</div></div>
 </main>
-<footer>هذه الصفحة للعرض فقط وتُحدَّث تلقائيًا كل دقيقة.<br><span id="stamp"></span></footer>
+<footer>للعرض فقط · اضغط على أي خانة لعرض التفاصيل وبيانات التواصل.<br><span id="stamp"></span></footer>
+<div id="overlay"></div>
+<div id="sheet" role="dialog" aria-modal="true"></div>
 <script>
 (function(){
 'use strict';
 var API="https://script.google.com/macros/s/AKfycbxELIGKpIU7bNKOhzmO1_iuT9eSMNHbKLvWQCVe7pIIc_ZrYx7GAwOR8Jh3TarD_PZ8IA/exec";
 var token=(new URLSearchParams(location.search)).get('t')||'';
 var statuses={pending:'قيد المراجعة',confirmed:'مؤكد'};
-var seq=0;
+var seq=0, last=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rpc(fn,args){
   return new Promise(function(resolve,reject){
@@ -79,41 +80,75 @@ function rpc(fn,args){
     .catch(function(e){clearTimeout(t);reject(e)});
   });
 }
+function shortName(n){
+  var s=String(n||'').replace(/\(تجريبي\)/g,'').replace(/\(.*?\)/g,'').trim();
+  return s.length>12?s.slice(0,12)+'…':s;
+}
 function phoneDigits(p){return String(p||'').replace(/[^0-9+]/g,'').replace(/^\+/,'')}
 function waLink(p){var d=phoneDigits(p);if(!d)return '';return 'https://wa.me/'+(d.indexOf('20')===0?d:'20'+d.replace(/^0+/,''))}
-function contactCell(phone){
-  var raw=String(phone||'');
-  if(!raw) return '<span class="phone">—</span>';
-  var tel='tel:'+raw.replace(/[^0-9+]/g,'');
-  var wa=waLink(raw);
-  return '<span class="phone">'+esc(raw)+'</span>'
-    +'<span class="acts">'
-    +'<a class="act" href="'+esc(tel)+'" aria-label="اتصال">📞 اتصال</a>'
-    +(wa?'<a class="act wa" href="'+esc(wa)+'" target="_blank" rel="noopener" aria-label="واتساب">💬 واتساب</a>':'')
-    +'</span>';
-}
-function table(rows,label){
+
+function grid(rows,label,sub){
   if(!rows.length) return '<section><h2>'+esc(label)+'</h2><div class="empty">لا توجد مشاركات مسجلة.</div></section>';
-  return '<section><h2>'+esc(label)+' <span>'+rows.length+' مشاركة</span></h2><div class="tablewrap"><table><thead><tr>'
-    +'<th>الجهة</th><th>الفترة</th><th>الخط</th><th>عدد الأفراد</th><th>رقم التواصل</th><th>الحالة</th>'
-    +'</tr></thead><tbody>'
-    +rows.map(function(r){
-      return '<tr><td data-label="الجهة">'+esc(r.company)+'</td><td data-label="الفترة" class="num">'+esc(String(r.session).replace('-',' – '))+'</td>'
-        +'<td data-label="الخط" class="num">'+esc(r.line)+'</td><td data-label="عدد الأفراد" class="num">'+esc(r.headcount||'—')+'</td>'
-        +'<td data-label="رقم التواصل">'+contactCell(r.phone)+'</td>'
-        +'<td data-label="الحالة"><span class="status '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span></td></tr>';
-    }).join('')
-    +'</tbody></table></div></section>';
+  var sessions=[], lines=[];
+  rows.forEach(function(r){
+    if(sessions.indexOf(r.session)<0) sessions.push(r.session);
+    if(lines.indexOf(String(r.line))<0) lines.push(String(r.line));
+  });
+  sessions.sort(); lines.sort();
+  var map={};
+  rows.forEach(function(r){ map[r.session+'|'+r.line]=r; });
+  var head='<tr><th class="slot-col">الفترة</th>'+lines.map(function(l){return '<th>خط '+esc(l)+'</th>'}).join('')+'</tr>';
+  var body=sessions.map(function(s){
+    return '<tr><td class="slot-col">'+esc(s.replace('-','–'))+'</td>'+lines.map(function(l){
+      var r=map[s+'|'+l];
+      if(!r) return '<td class="cell"><div class="cellbtn free" style="cursor:default">متاح</div></td>';
+      return '<td class="cell"><button class="cellbtn '+esc(r.status)+'" data-k="'+esc(s+'|'+l)+'">'
+        +'<span class="nm">'+esc(shortName(r.company))+'</span>'
+        +'<span class="hc">'+esc(r.headcount||'—')+' فرد</span></button></td>';
+    }).join('')+'</tr>';
+  }).join('');
+  return '<section><h2>'+esc(label)+' <span>'+esc(sub)+'</span></h2><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></section>';
 }
+
 function render(d){
+  last=d;
   var today=d.rows.filter(function(r){return r.day==='today'});
   var tmr=d.rows.filter(function(r){return r.day==='tomorrow'});
-  document.getElementById('out').innerHTML=table(today,'اليوم — '+d.todayLabel)+table(tmr,'بكرة — '+d.tomorrowLabel);
+  document.getElementById('out').innerHTML=
+    grid(today,'اليوم — '+d.todayLabel, today.length+' مشاركة')+
+    grid(tmr,'بكرة — '+d.tomorrowLabel, tmr.length+' مشاركة');
   document.getElementById('stamp').textContent='آخر تحديث: '+d.generatedAt;
+  var btns=document.querySelectorAll('.cellbtn[data-k]');
+  for(var i=0;i<btns.length;i++) btns[i].onclick=function(){ openDetails(this.getAttribute('data-k')) };
 }
-function fail(msg){
-  document.getElementById('out').innerHTML='<div class="err">'+esc(msg)+'</div>';
+function openDetails(k){
+  if(!last) return;
+  var r=null;
+  for(var i=0;i<last.rows.length;i++) if(last.rows[i].session+'|'+last.rows[i].line===k) r=last.rows[i];
+  if(!r) return;
+  var tel='tel:'+String(r.phone||'').replace(/[^0-9+]/g,'');
+  var wa=waLink(r.phone);
+  document.getElementById('sheet').innerHTML=
+    '<h3>'+esc(r.company)+'</h3>'
+    +'<span class="st '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span>'
+    +'<div class="row"><span>اليوم</span><b>'+esc(r.day==='today'?last.todayLabel:last.tomorrowLabel)+'</b></div>'
+    +'<div class="row"><span>الفترة</span><b dir="ltr">'+esc(String(r.session).replace('-',' – '))+'</b></div>'
+    +'<div class="row"><span>خط التعبئة</span><b>'+esc(r.line)+'</b></div>'
+    +'<div class="row"><span>عدد الأفراد</span><b>'+esc(r.headcount||'—')+'</b></div>'
+    +'<div class="row"><span>رقم التواصل</span><b dir="ltr">'+esc(r.phone||'—')+'</b></div>'
+    +'<div class="acts">'
+    +'<a class="act" href="'+esc(tel)+'">📞 اتصال</a>'
+    +(wa?'<a class="act wa" href="'+esc(wa)+'" target="_blank" rel="noopener">💬 واتساب</a>':'')
+    +'</div>'
+    +'<button class="close" onclick="document.getElementById(\'sheet\').style.display=\'none\';document.getElementById(\'overlay\').style.display=\'none\'">إغلاق</button>';
+  document.getElementById('sheet').style.display='block';
+  document.getElementById('overlay').style.display='block';
 }
+document.getElementById('overlay').onclick=function(){
+  document.getElementById('sheet').style.display='none';
+  this.style.display='none';
+};
+function fail(msg){ document.getElementById('out').innerHTML='<div class="err">'+esc(msg)+'</div>'; }
 function load(){
   if(!token||token.length<40){fail('الرابط غير صحيح أو منتهي. اطلب رابطًا جديدًا من فريق التنظيم.');return}
   rpc('csrView',[token]).then(render).catch(function(e){
