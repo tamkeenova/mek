@@ -36,11 +36,29 @@ let times=['10:00-12:00','12:00-14:00','14:00-16:00','16:00-18:00'];
 let lineCount=3,workdays=[6,0,1,2,3,4],bookingOpen=false;let state={from:'',to:'',records:[]}, occupancy={}, adminReady=false;
 let line=1,filter='all';
 let auth=null,proof=null;
+const CRED_KEY='mekCredV1';
+function savedCred(){try{return JSON.parse(localStorage.getItem(CRED_KEY)||'null')}catch(e){return null}}
+function saveCred(){try{if(auth&&auth.token)localStorage.setItem(CRED_KEY,JSON.stringify({token:auth.token,csrf:auth.csrf,proof:proof,email:auth.email,role:auth.role}))}catch(e){}}
+function clearCred(){try{localStorage.removeItem(CRED_KEY)}catch(e){}}
 window.mekCredentials=()=>auth?{token:auth.token,csrf:auth.csrf,proof:proof}:{};const statuses={pending:'قيد المراجعة',confirmed:'مؤكد',cancelled:'ملغي',rejected:'مرفوض'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){render()}
 function rpc(fn,...args){if(['getBootstrap','submitBooking'].includes(fn))return window.mekRpc('visitorRpc',null,fn,args);return window.mekRpc('integratedBookingRpc',window.mekCredentials(),fn,args)}
-async function refreshLive(admin=false){const d=await rpc('getBootstrap');if(!d.ok)throw Error('تعذر تحميل المواعيد');occupancy=d.occupancy;liveDays=d.days;times=d.sessions;lineCount=d.lines;bookingOpen=d.bookingOpen;workdays=d.workdays.split(',').map(Number);if(line>lineCount)line=1;if(d.days.length){state.from=d.days[0];state.to=d.days[d.days.length-1]}if(d.bookingOpen&&d.endDate)state.to=d.endDate;if(admin){const a=await rpc('adminList');state.records=a.bookings.map(r=>({...r,name:r.contact_name,line:+r.line,history:String(r.history||'').split('\n')}));const st=(a&&a.settings)||null;if(st){state.from=st.START_DATE;state.to=st.END_DATE}adminReady=true}render()}
+async function refreshLive(admin=false){
+  if(admin){
+    const a=await rpc('adminList');
+    if(!a||!a.ok)throw Error('تعذر تحميل الطلبات');
+    liveDays=a.days||[];times=a.sessions||times;lineCount=a.lines||lineCount;
+    bookingOpen=!!a.bookingOpen;
+    workdays=String(a.workdays||'').split(',').map(Number).filter(n=>!isNaN(n));
+    occupancy={};
+    state.records=(a.bookings||[]).map(r=>({...r,name:r.contact_name,line:+r.line,history:String(r.history||'').split('\n')}));
+    state.records.forEach(r=>{if(r.status==='pending'||r.status==='confirmed')occupancy[r.date+'|'+r.session+'|'+r.line]=r.status});
+    if(a.startDate)state.from=a.startDate; if(a.endDate)state.to=a.endDate;
+    if(line>lineCount)line=1;
+    adminReady=true;render();return;
+  }
+  const d=await rpc('getBootstrap');if(!d.ok)throw Error('تعذر تحميل المواعيد');occupancy=d.occupancy;liveDays=d.days;times=d.sessions;lineCount=d.lines;bookingOpen=d.bookingOpen;workdays=d.workdays.split(',').map(Number);if(line>lineCount)line=1;if(d.days.length){state.from=d.days[0];state.to=d.days[d.days.length-1]}if(d.bookingOpen&&d.endDate)state.to=d.endDate;render()}
 let liveDays=[];
 function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',3500)}
 function days(from=state.from,to=state.to){const a=[];let d=new Date(from+'T12:00:00');const end=new Date(to+'T12:00:00');for(let n=0;d<=end&&n<366;n++,d.setDate(d.getDate()+1)){if(workdays.includes(d.getDay()))a.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}return a}
@@ -136,8 +154,10 @@ async function startAdmin(){
   $id('teamManagement').hidden=false;
   $id('adminView').hidden=false;
   await loadAdmin();
-  try{ await loadTomorrow(); }catch(e){}
-  if(isOwner()){try{await refreshRoster()}catch(e){}}
+  await Promise.all([
+    loadTomorrow().catch(()=>{}),
+    isOwner()?refreshRoster().catch(()=>{}):null
+  ]);
 }
 const memberStatus={active:'نشط',pending:'بانتظار الموافقة',disabled:'موقوف',rejected:'مرفوض'};
 async function refreshRoster(){
@@ -163,7 +183,7 @@ $id('yes').onclick=async()=>{if(!pendingAction)return;$id('yes').disabled=true;t
 $id('addEmail').onclick=()=>{const e=$id('teamEmail').value.trim().toLowerCase();if(!e||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$id('message').textContent='اكتب إيميل Google صحيحًا.';return}askConfirm('team.add',e,'إتاحة إدارة الحجوزات للمنظم '+e+'؟')};
 $id('refresh').onclick=()=>refreshRoster().catch(e=>{$id('message').textContent=e.message});
 $('#previewBooking').onclick=()=>{location.href='./'};
-$id('sessionLogout').onclick=async()=>{try{await window.mekRpc('ownerCommand',window.mekCredentials(),'session.logout',null)}catch(e){}auth=null;proof=null;$id('adminView').hidden=true;$id('identityBar').hidden=true;$id('authMain').hidden=false;$id('pwPass').value='';$id('loginMessage').textContent='تم الخروج.'};
+$id('sessionLogout').onclick=async()=>{try{await window.mekRpc('ownerCommand',window.mekCredentials(),'session.logout',null)}catch(e){}auth=null;proof=null;$id('adminView').hidden=true;$id('identityBar').hidden=true;$id('authMain').hidden=false;$id('pwPass').value='';$id('loginMessage').textContent='تم الخروج.';clearCred()};
 $id('pwEye').onclick=()=>{const p=$id('pwPass');const show=p.type==='password';p.type=show?'text':'password';$id('pwEye').textContent=show?'إخفاء كلمة المرور':'إظهار كلمة المرور'};
 async function doLogin(){
   const em=$id('pwEmail').value.trim(), pw=$id('pwPass').value;
@@ -179,6 +199,7 @@ async function doLogin(){
   }
   if(!a||!a.token||a.status!=='active'){auth=null;$id('loginMessage').textContent='هذا البريد غير مصرح له بالدخول إلى مساحة التنظيم.';$id('pwGo').disabled=false;return}
   auth=a;
+  saveCred();
   try{await startAdmin()}
   catch(e){$id('adminView').hidden=false;$id('loginMessage').textContent='تم الدخول لكن تعذر تحميل الطلبات: '+e.message;toast('تعذر تحميل الطلبات')}
   finally{$id('pwGo').disabled=false}
@@ -186,5 +207,24 @@ async function doLogin(){
 $id('pwGo').onclick=doLogin;
 $id('pwPass').onkeydown=e=>{if(e.key==='Enter')doLogin()};
 $id('pwEmail').onkeydown=e=>{if(e.key==='Enter')$id('pwPass').focus()};
+async function restoreSession(){
+  const sv=savedCred();
+  if(!sv||!sv.token||!sv.csrf)return false;
+  auth={token:sv.token,csrf:sv.csrf,email:sv.email,role:sv.role,status:'active'};proof=sv.proof||'';
+  $id('authMain').hidden=true;$id('loginMessage').textContent='';
+  $id('identityBar').hidden=false;$id('activeIdentity').textContent=(sv.email||'')+' · …';
+  for(let attempt=0;attempt<3;attempt++){
+    try{await startAdmin();return true}
+    catch(e){
+      const msg=String((e&&e.message)||'');
+      if(/AUTH_REQUIRED|NOT_AUTHORIZED|CSRF_MISMATCH|PROOF_MISMATCH|SESSION/i.test(msg)){auth=null;proof=null;clearCred();break}
+      await new Promise(r=>setTimeout(r,1200));
+    }
+  }
+  auth=null;proof=null;$id('adminView').hidden=true;$id('identityBar').hidden=true;$id('authMain').hidden=false;
+  $id('loginMessage').textContent='انتهت الجلسة أو تعذر الاتصال. سجّل الدخول من جديد.';
+  return false;
+}
+restoreSession();
 </script>
 </body></html>
