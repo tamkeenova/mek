@@ -167,16 +167,22 @@ function openDetails(k){
   if(!r) return;
   var tel='tel:'+String(r.phone||'').replace(/[^0-9+]/g,'');
   var wa=waLink(r.phone);
+  var mail=String(r.email||'').trim();
   document.getElementById('sheet').innerHTML=
     '<h3>'+esc(r.company)+'</h3>'
     +'<span class="st '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span>'
+    +'<div class="row"><span>رقم الطلب</span><b dir="ltr">'+esc(r.ref||'—')+'</b></div>'
+    +'<div class="row"><span>المسؤول</span><b>'+esc(r.contact_name||'—')+'</b></div>'
+    +'<div class="row"><span>الإيميل</span>'+(mail?'<b dir="ltr"><a href="mailto:'+esc(mail)+'" style="color:#0d5b46">'+esc(mail)+'</a></b>':'<b>—</b>')+'</div>'
+    +'<div class="row"><span>رقم التواصل</span><b dir="ltr">'+esc(r.phone||'—')+'</b></div>'
     +'<div class="row"><span>اليوم</span><b>'+esc(parse(sel).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+'</b></div>'
     +'<div class="row"><span>الفترة</span><b dir="ltr">'+esc(String(r.session).replace('-',' – '))+'</b></div>'
     +'<div class="row"><span>خط التعبئة</span><b>'+esc(r.line)+'</b></div>'
     +'<div class="row"><span>عدد الأفراد</span><b>'+esc(r.headcount||'—')+'</b></div>'
-    +'<div class="row"><span>رقم التواصل</span><b dir="ltr">'+esc(r.phone||'—')+'</b></div>'
     +'<div class="acts"><a class="act" href="'+esc(tel)+'">📞 اتصال</a>'
-    +(wa?'<a class="act wa" href="'+esc(wa)+'" target="_blank" rel="noopener">💬 واتساب</a>':'')+'</div>'
+    +(wa?'<a class="act wa" href="'+esc(wa)+'" target="_blank" rel="noopener">💬 واتساب</a>':'')
+    +(mail?'<a class="act" href="mailto:'+esc(mail)+'">✉️ إيميل</a>':'')
+    +'</div>'
     +'<button class="close" id="sheetClose">إغلاق</button>';
   document.getElementById('sheet').style.display='block';
   document.getElementById('overlay').style.display='block';
