@@ -108,7 +108,7 @@ function shortName(n){
   var TYPE=['مؤسسة','جمعية','مصنع','شركة','مركز','فريق'];
   if(t[0]==='شركة'&&t.length>1){ out=t[1]+(t[2]?' '+t[2]:''); }
   else if(TYPE.indexOf(t[0])>=0&&t.length>1){
-    out=t[0]+' '+t[1]+((t[1].length<=6&&t[2])?' '+t[2]:'');
+    out=t[0]+' '+t[1]+((t[1].length<=4&&t[2])?' '+t[2]:'');
   }
   else if(t.length>1){ out=t[0]+' '+t[1]; }
   else { out=s; }
