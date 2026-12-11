@@ -23,6 +23,10 @@ th{background:#f6f9f7;color:var(--muted);font-weight:600;font-size:12.5px;white-
 tr:last-child td{border-bottom:0}
 .num{font-variant-numeric:tabular-nums}
 .phone{direction:ltr;display:inline-block;font-weight:bold;letter-spacing:.3px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.act{display:inline-flex;align-items:center;gap:4px;border:1px solid #cfdcd4;border-radius:20px;padding:5px 10px;font-size:12.5px;color:#0d5b46;background:#f7faf8;text-decoration:none;min-height:32px}
+.act.wa{background:#eefaf3;border-color:#bfe3ce}
+.act:active{background:#e2eee7}
 .status{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;white-space:nowrap}
 .status.pending{background:#fdf1d6;color:#8a5b00;border:1px dashed #d9a93c}
 .status.confirmed{background:#e6f2ec;color:#0b5b43;border:1px solid #a9cbb9}
@@ -75,6 +79,19 @@ function rpc(fn,args){
     .catch(function(e){clearTimeout(t);reject(e)});
   });
 }
+function phoneDigits(p){return String(p||'').replace(/[^0-9+]/g,'').replace(/^\+/,'')}
+function waLink(p){var d=phoneDigits(p);if(!d)return '';return 'https://wa.me/'+(d.indexOf('20')===0?d:'20'+d.replace(/^0+/,''))}
+function contactCell(phone){
+  var raw=String(phone||'');
+  if(!raw) return '<span class="phone">—</span>';
+  var tel='tel:'+raw.replace(/[^0-9+]/g,'');
+  var wa=waLink(raw);
+  return '<span class="phone">'+esc(raw)+'</span>'
+    +'<span class="acts">'
+    +'<a class="act" href="'+esc(tel)+'" aria-label="اتصال">📞 اتصال</a>'
+    +(wa?'<a class="act wa" href="'+esc(wa)+'" target="_blank" rel="noopener" aria-label="واتساب">💬 واتساب</a>':'')
+    +'</span>';
+}
 function table(rows,label){
   if(!rows.length) return '<section><h2>'+esc(label)+'</h2><div class="empty">لا توجد مشاركات مسجلة.</div></section>';
   return '<section><h2>'+esc(label)+' <span>'+rows.length+' مشاركة</span></h2><div class="tablewrap"><table><thead><tr>'
@@ -83,7 +100,7 @@ function table(rows,label){
     +rows.map(function(r){
       return '<tr><td data-label="الجهة">'+esc(r.company)+'</td><td data-label="الفترة" class="num">'+esc(String(r.session).replace('-',' – '))+'</td>'
         +'<td data-label="الخط" class="num">'+esc(r.line)+'</td><td data-label="عدد الأفراد" class="num">'+esc(r.headcount||'—')+'</td>'
-        +'<td data-label="رقم التواصل"><span class="phone">'+esc(r.phone||'—')+'</span></td>'
+        +'<td data-label="رقم التواصل">'+contactCell(r.phone)+'</td>'
         +'<td data-label="الحالة"><span class="status '+esc(r.status)+'">'+esc(statuses[r.status]||r.status)+'</span></td></tr>';
     }).join('')
     +'</tbody></table></div></section>';
