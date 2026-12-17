@@ -1,0 +1,48 @@
+name: Refresh availability snapshot
+
+# Keeps availability.json (the static first-paint snapshot the booking page
+# loads) in step with the live booking backend.
+#
+# Schedule: 03:00 UTC daily = 05:00 Cairo in winter (UTC+2) and 06:00 in
+# summer (UTC+3). GitHub may start a scheduled run a few minutes late.
+# Manual run: Actions -> "Refresh availability snapshot" -> Run workflow
+# (anyone with write access to this repository).
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: availability-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh and validate availability.json
+        run: python scripts/refresh_availability.py
+
+      - name: Commit the refreshed snapshot
+        run: |
+          if git diff --quiet -- availability.json; then
+            echo "availability.json unchanged, nothing to commit"
+            exit 0
+          fi
+          git config user.name "mek-availability-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add availability.json
+          git commit -m "chore: refresh availability snapshot"
+          git push
