@@ -10,7 +10,7 @@ name: Refresh availability snapshot
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
