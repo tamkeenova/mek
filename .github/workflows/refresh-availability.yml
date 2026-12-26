@@ -3,15 +3,22 @@ name: Refresh availability snapshot
 # Keeps availability.json (the static first-paint snapshot the booking page
 # loads) in step with the live booking backend.
 #
-# Schedule: 03:00 UTC daily = 05:00 Cairo in winter (UTC+2) and 06:00 in
-# summer (UTC+3). GitHub may start a scheduled run a few minutes late.
-# Manual run: Actions -> "Refresh availability snapshot" -> Run workflow
-# (anyone with write access to this repository).
+# Triggers:
+#   schedule             every 5 minutes. GitHub often starts scheduled runs
+#                        late on this repo (35-40 min observed), so this is a
+#                        safety net, not the main path.
+#   repository_dispatch  fired by the booking backend (Apps Script
+#                        requestAvailabilityRefresh_) right after a booking or
+#                        an admin status / move / swap / settings change, so
+#                        the snapshot is at most a minute or two behind.
+#   workflow_dispatch    manual run: Actions -> "Refresh availability snapshot".
 
 on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [availability-refresh]
 
 permissions:
   contents: write
